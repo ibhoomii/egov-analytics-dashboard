@@ -1,38 +1,105 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>E-Government Services Dashboard</title>
+
+<title>E-Gov Analytics Dashboard</title>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+body{
+background:#0f172a;
+color:white;
+font-family:Arial;
+text-align:center;
+}
+
+.card{
+background:#1e293b;
+padding:20px;
+margin:20px;
+border-radius:10px;
+width:40%;
+display:inline-block;
+}
+
+canvas{
+background:white;
+border-radius:10px;
+padding:10px;
+}
+
+h1{
+color:#38bdf8;
+}
+
+</style>
 
 </head>
 
 <body>
 
-<h1>Indian Government Digital Services Dashboard</h1>
+<h1>E-Government Services Analytics Dashboard</h1>
 
-<h3>Most Used Service: {{ most_used }}</h3>
-<h3>Least Used Service: {{ least_used }}</h3>
+<div class="card">
+<h2>Most Used Service</h2>
+<h3>{{ most_used }}</h3>
+</div>
 
-<canvas id="usageChart"></canvas>
+<div class="card">
+<h2>Least Used Service</h2>
+<h3>{{ least_used }}</h3>
+</div>
+
+<br><br>
+
+<h2>Service Usage Comparison</h2>
+
+<canvas id="usageChart" width="600"></canvas>
+
+<br><br>
+
+<h2>ML Prediction (Future Users)</h2>
+
+<canvas id="predictionChart" width="600"></canvas>
 
 <script>
 
 var services = {{ services|safe }};
 var users = {{ users|safe }};
 
-var ctx = document.getElementById('usageChart').getContext('2d');
+var ctx = document.getElementById("usageChart");
 
-new Chart(ctx, {
-type: 'bar',
+new Chart(ctx,{
+type:"bar",
 
-data: {
-labels: services,
-datasets: [{
-label: 'Total Users',
-data: users
+data:{
+labels:services,
+datasets:[{
+label:"Total Users",
+data:users
 }]
 }
+
+});
+
+var years = {{ years|safe }};
+var predictions = {{ predictions|safe }};
+
+var ctx2 = document.getElementById("predictionChart");
+
+new Chart(ctx2,{
+type:"line",
+
+data:{
+labels:years,
+datasets:[{
+label:"Predicted Users",
+data:predictions
+}]
+}
+
 });
 
 </script>
