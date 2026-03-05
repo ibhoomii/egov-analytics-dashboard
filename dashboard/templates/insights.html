@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>AI Predictions</h2>
+
+<canvas id="predictionChart"></canvas>
+
+<script>
+
+var years = {{ years|safe }};
+var predictions = {{ predictions|safe }};
+
+new Chart(document.getElementById("predictionChart"),{
+
+type:"line",
+
+data:{
+labels:years,
+datasets:[{
+label:"Predicted Users",
+data:predictions
+}]
+}
+
+});
+
+</script>
+
+<h3>Insights</h3>
+
+<ul>
+
+{% for i in insights %}
+
+<li>{{ i }}</li>
+
+{% endfor %}
+
+</ul>
+
+{% endblock %}

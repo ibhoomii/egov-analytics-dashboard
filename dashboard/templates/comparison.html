@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Service Comparison</h2>
+
+<p>Most Used: {{ most_used }}</p>
+
+<p>Least Used: {{ least_used }}</p>
+
+<canvas id="compareChart"></canvas>
+
+<script>
+
+var services = {{ services|safe }};
+var users = {{ users|safe }};
+
+new Chart(document.getElementById("compareChart"),{
+
+type:"bar",
+
+data:{
+labels:services,
+datasets:[{
+label:"Users",
+data:users,
+borderColor:"#38bdf8",
+backgroundColor:"rgba(56,189,248,0.2)",
+fill:true,
+tension:0.3
+}]
+}
+
+});
+
+</script>
+
+{% endblock %}

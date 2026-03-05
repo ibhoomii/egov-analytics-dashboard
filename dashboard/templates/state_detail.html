@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>{{ state }} Analytics</h2>
+
+<div class="row">
+
+<div class="col-md-4">
+<div class="card">
+<h4>Total Users</h4>
+<h2>{{ total_users }}</h2>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="card">
+<h4>Total Transactions</h4>
+<h2>{{ total_transactions }}</h2>
+</div>
+</div>
+
+</div>
+
+<br>
+
+<h3>Service Usage</h3>
+
+<canvas id="serviceChart"></canvas>
+
+<script>
+
+var services = {{ services|safe }};
+var users = {{ users|safe }};
+
+new Chart(document.getElementById("serviceChart"),{
+
+type:"bar",
+
+data:{
+labels:services,
+datasets:[{
+label:"Users",
+data:users,
+borderColor:"#38bdf8",
+backgroundColor:"rgba(56,189,248,0.2)",
+fill:true,
+tension:0.3
+}]
+}
+
+});
+
+</script>
+
+{% endblock %}

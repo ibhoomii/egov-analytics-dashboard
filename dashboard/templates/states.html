@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>State Analysis</h2>
+
+<div class="row">
+
+<!-- Map -->
+<div class="col-md-8">
+<div id="map" style="height:600px;"></div>
+</div>
+
+<!-- Ranking panel -->
+<div class="col-md-4">
+
+<div class="card">
+
+<h4>Top States by Users</h4>
+
+<table class="table table-dark">
+
+<tr>
+<th>Rank</th>
+<th>State</th>
+<th>Users</th>
+</tr>
+
+{% for state,value in top_states.items %}
+
+<tr>
+<td>{{ forloop.counter }}</td>
+<td>{{ state }}</td>
+<td>{{ value }}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+<link rel="stylesheet"
+href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<script>
+
+var map = L.map('map').setView([22.5,78.9],5);
+
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+maxZoom:18
+}).addTo(map);
+
+var stateData = {{ state_data|safe }};
+
+function getColor(value){
+
+if(value > 1000000) return "#800026";
+if(value > 700000) return "#BD0026";
+if(value > 400000) return "#E31A1C";
+if(value > 200000) return "#FC4E2A";
+if(value > 100000) return "#FD8D3C";
+return "#FEB24C";
+
+}
+
+function style(feature){
+
+var state = feature.properties.NAME_1;
+
+var value = stateData[state] || 0;
+
+return {
+fillColor:getColor(value),
+weight:1,
+color:"white",
+fillOpacity:0.7
+};
+
+}
+
+fetch("/static/india_states.geojson")
+
+.then(response => response.json())
+
+.then(data => {
+
+L.geoJson(data,{
+
+style:style,
+
+onEachFeature:function(feature,layer){
+
+var state = feature.properties.NAME_1;
+
+var value = stateData[state] || 0;
+
+layer.bindPopup(
+"<b>"+state+"</b><br>" +
+"Users: "+value +
+"<br><a href='/state/"+state+"/'>View Details</a>"
+);
+
+}
+
+}).addTo(map);
+
+});
+
+</script>
+
+{% endblock %}

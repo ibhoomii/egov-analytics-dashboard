@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Usage Trends</h2>
+
+<canvas id="trendChart"></canvas>
+
+<script>
+
+var years = {{ years|safe }};
+var users = {{ users|safe }};
+
+new Chart(document.getElementById("trendChart"),{
+
+type:"line",
+
+data:{
+labels:years,
+datasets:[{
+label:"Users",
+data:users,
+borderColor:"#38bdf8",
+backgroundColor:"rgba(56,189,248,0.2)",
+fill:true,
+tension:0.3
+}]
+}
+
+});
+
+</script>
+
+{% endblock %}
