@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>E-Government Services Dashboard</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<h1>Indian Government Digital Services Dashboard</h1>
+
+<h3>Most Used Service: {{ most_used }}</h3>
+<h3>Least Used Service: {{ least_used }}</h3>
+
+<canvas id="usageChart"></canvas>
+
+<script>
+
+var services = {{ services|safe }};
+var users = {{ users|safe }};
+
+var ctx = document.getElementById('usageChart').getContext('2d');
+
+new Chart(ctx, {
+type: 'bar',
+
+data: {
+labels: services,
+datasets: [{
+label: 'Total Users',
+data: users
+}]
+}
+});
+
+</script>
+
+</body>
+</html>
